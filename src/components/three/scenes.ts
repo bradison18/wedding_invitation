@@ -117,29 +117,11 @@ export function build(kind: Kind, canvas: HTMLCanvasElement): Ctl {
       S.add(g); return g;
     };
     const a = ring(1.05), b = ring(0.92);
-    const N = 420, grainG = new THREE.SphereGeometry(0.035, 8, 6); grainG.scale(2, 0.8, 0.8);
-    const rice = new THREE.InstancedMesh(grainG, new THREE.MeshStandardMaterial({ roughness: 0.55 }), N); rice.frustumCulled = false; S.add(rice);
-    const gr = Array.from({ length: N }, (_, i) => { rice.setColorAt(i, new THREE.Color(i % 9 ? '#D48A08' : '#FFF6E6')); return { p: new THREE.Vector3(0, -50, 0), v: new THREE.Vector3(), r: new THREE.Euler(), live: false }; });
-    let next = 0, drip = 0; const o = new THREE.Object3D(), FL = -1.75;
-    const drop = (n: number) => { for (let i = 0; i < n; i++) { const g = gr[next = (next + 1) % N]; g.p.set((Math.random() - 0.5) * (wide ? 6 : 3), 3 + Math.random() * 1.5, (Math.random() - 0.5) * 2.5); g.v.set((Math.random() - 0.5) * 0.8, -Math.random(), (Math.random() - 0.5) * 0.6); g.live = true; } };
-    tap = () => drop(120);
     tick = (t, dt, p, px, py) => {
-      const e = THREE.MathUtils.smootherstep(p, 0.05, 0.72), far = wide ? 3.4 : 2.2;
+      const e = THREE.MathUtils.smoothstep(p, 0.05, 0.72), far = wide ? 3.4 : 2.2;
       a.position.set(THREE.MathUtils.lerp(-far, -0.5, e), 0.25 + Math.sin(t * 0.8) * 0.05, 0); b.position.set(THREE.MathUtils.lerp(far, 0.5, e), 0.25 + Math.sin(t * 0.8 + 1) * 0.05, 0);
       a.rotation.set(Math.PI / 2 - 0.35 + (1 - e) * 5, (1 - e) * 3, 0.3); b.rotation.set(Math.PI / 2 + 0.95 - (1 - e) * 5, (1 - e) * -3, -0.4);
       S.rotation.y = px * 0.25 + Math.sin(t * 0.3) * 0.12; cam.position.set(0, 0.3 + py * 0.2, wide ? 6.4 : 9); cam.lookAt(0, 0, 0);
-      if (p > 0.6 && (drip += dt) > 0.05) { drip = 0; drop(2); }
-      gr.forEach((g, i) => {
-        if (g.live) {
-          g.v.y -= 7 * dt; g.p.addScaledVector(g.v, dt); g.r.x += g.v.z * dt * 4; g.r.z += g.v.x * dt * 5;
-          for (const k of [a, b]) { // glance off the bands
-            const dx = g.p.x - k.position.x, dy = g.p.y - k.position.y, d = Math.hypot(dx, dy); if (Math.abs(g.p.z) < 0.25 && Math.abs(d - 1.05) < 0.12 && g.v.y < 0) { g.v.y *= -0.3; g.v.x += dx * 0.8; g.v.z += (Math.random() - 0.5) * 1.5; }
-          }
-          if (g.p.y < FL) { g.p.y = FL; if (g.v.y < -0.6) { g.v.y *= -0.32; g.v.x *= 0.6; g.v.z *= 0.6; } else { g.live = false; g.r.set(0, Math.random() * 6, 0); } }
-        }
-        o.position.copy(g.p); o.rotation.copy(g.r); o.updateMatrix(); rice.setMatrixAt(i, o.matrix);
-      });
-      rice.instanceMatrix.needsUpdate = true;
     };
   }
 
@@ -172,11 +154,7 @@ export function build(kind: Kind, canvas: HTMLCanvasElement): Ctl {
     const tex = glowTexture(); for (let i = 0; i < 24; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); s.position.set((i - 12) * 2.6, 2.1, -37); s.scale.setScalar(1.2); S.add(s); const r = s.clone(); r.position.y = -0.6; r.position.z = -33; r.scale.set(0.5, 3.4, 1); S.add(r); }
     const n = 500, sp = new Float32Array(n * 3); for (let i = 0; i < n; i++) sp.set([(Math.random() - 0.5) * 120, 4 + Math.random() * 40, -55 - Math.random() * 20], i * 3);
     const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3)); S.add(new THREE.Points(sg, new THREE.PointsMaterial({ color: '#F4E8CF', size: 0.28, fog: false, transparent: true, opacity: 0.9 })));
-    const mk = makeDiyas(), lamps: THREE.Group[] = [];
-    const float = (x: number, z: number) => { const d = mk(2.4); d.position.set(x, 0, z); d.userData.s = Math.random() * 9; S.add(d); lamps.push(d); if (lamps.length > 60) S.remove(lamps.shift()!); };
-    for (let i = 0; i < 34; i++) float((Math.random() - 0.5) * 34, -1 - Math.random() * 28);
-    add = () => float(0, 2.5); tap = () => float((Math.random() - 0.5) * 5, 1.5);
-    tick = (t, dt, p, px, py) => { u.t.value = t; lamps.forEach(d => { d.position.z -= dt * 0.35; d.position.x += Math.sin(t * 0.4 + d.userData.s) * dt * 0.15; d.position.y = Math.sin(t + d.userData.s) * 0.07; d.rotation.y += dt * 0.2; if (d.position.z < -32) { d.position.z = 2; d.position.x = (Math.random() - 0.5) * 16; } }); tickLamps(lamps, t); cam.position.set(px * 1.4, 3 - py * 0.3, 8); cam.lookAt(px * 0.4, 2.6, -18); };
+    tick = (t, dt, p, px, py) => { u.t.value = t; cam.position.set(px * 1.4, 3 - py * 0.3, 8); cam.lookAt(px * 0.4, 2.6, -18); };
   }
 
   return {

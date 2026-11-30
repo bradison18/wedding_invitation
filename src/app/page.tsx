@@ -24,7 +24,7 @@ export default function Page() {
           <Section id="events" label="Events" form="saree" from="r" to="l" ground="#F7E4BE"><H title="The celebrations" kicker="Three doorways, opened for you." /><Celebrations /></Section>
           <Section id="album" label="Album" form="saree" from="l" to="r" ground="#EBC4A2"><div className="relative"><Vine className="vine" /><H title="The album" /></div><Album /></Section>
           <div className="dusk" aria-hidden="true" />
-          <section className="night3d" aria-label="Lamps on the Krishna"><Scene3D kind="night" className="fill" label="Oil lamps drifting on the night river below the lights of Prakasam Barrage" action="Float a lamp" /></section>
+          <section className="night3d" aria-label="Lamps on the Krishna"><Scene3D kind="night" className="fill" label="Oil lamps on the night river below the lights of Prakasam Barrage" /></section>
         </main>
         <footer className="foot"><div className="wrap"><p className="h-te">Thank you</p>
           <div className="families">{w.contacts.map(c => <p key={c.who.en}><b>{c.who.en}</b><br />{c.name.en}{c.phone && <><br /><a href={`tel:${c.phone}`}>{c.phone}</a></>}</p>)}</div>

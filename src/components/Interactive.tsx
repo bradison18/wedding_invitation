@@ -35,7 +35,7 @@ export function Countdown() {
 export function Rings() {
   return (
     <section id="rings" className="rings" aria-label="Two rings become one">
-      <div className="rings-pin"><Scene3D kind="rings" track=".rings" className="fill" label="Two carved gold rings drift together while golden rice falls around them" action="Shower the couple with rice" />
+      <div className="rings-pin"><Scene3D kind="rings" track=".rings" className="fill" label="Two carved gold rings drift together" />
         <p className="rings-cap">{wedding.groom.name.en} <small>with</small> {wedding.bride.name.en}</p></div>
     </section>
   );

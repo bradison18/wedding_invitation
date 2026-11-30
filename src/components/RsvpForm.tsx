@@ -37,7 +37,7 @@ export function RsvpForm({ initial }: { initial?: string }) {
     try {
       const d = data(), r = await fetch('/api/rsvp', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) });
       const j = await r.json().catch(() => ({ code: 'failed' }));
-      if (r.ok) { setBless(String(d.blessing ?? '')); setDone(true); if (d.blessing) window.dispatchEvent(new CustomEvent('kt-blessing', { detail: String(d.blessing) })); }
+      if (r.ok) { setBless(String(d.blessing ?? '')); setDone(true); }
       else setErr(errs[j.code] ?? errs.failed);
     } catch { setErr(errs.failed); }
     setBusy(false);

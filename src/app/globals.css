@@ -84,8 +84,7 @@ dialog { color:#221A16; } .menu { margin:0; height:100dvh; max-height:none; widt
 @media (max-height:640px){ .leafring{ width:84px;height:84px } .curtain-copy{padding-bottom:90px} }
 @media (max-width:400px){ .navbtn { padding:0 .35rem; } .lightbox .btn { padding-inline:.45rem; font-size:.9rem; } .wrap { width:calc(100% - 48px); } }
 .flame { animation:flame 2.4s ease-in-out infinite alternate; transform-box:fill-box; transform-origin:50% 100%; } @keyframes flame { from{transform:scale(1)} to{transform:scale(.94,1.06) skewX(2deg)} }
-@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *,*::before,*::after { animation-duration:.01s !important; animation-iteration-count:1 !important; animation-delay:0s !important; } .js .rise,.js .serve { transform:none; transition:opacity .4s; transition-delay:0s !important; } .js .unfold { transform:none; transition:opacity .4s; } .js .muggu path { stroke-dashoffset:0; transition:none !important; } .pleat,.toy-turn,.ph img { transition:none; } .floater { animation:none !important; } }
-/* review fixes */
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *,*::before,*::after { animation-duration:.01s !important; animation-iteration-count:1 !important; animation-delay:0s !important; } .js .rise,.js .serve { transform:none; transition:opacity .4s; transition-delay:0s !important; } .js .unfold { transform:none; transition:opacity .4s; } .js .muggu path { stroke-dashoffset:0; transition:none !important; } .pleat,.toy-turn,.ph img { transition:none; } }
 .night { background-image:none; } .names i { font-size:.34em; margin:.1em 0 0 .3em; } .btn { padding-top:.55rem; line-height:1.4; }
 @media (max-width:767px){ .vine { display:none; } .corner { width:26px; height:26px; background:radial-gradient(circle at var(--a) var(--b),#C8102E 0 6px,#E0A11B 6.5px 26px,transparent 26.5px); } }
 @media (min-width:900px){ .streams::before { border-radius:0 0 50% 50%/0 0 12% 12%; } }

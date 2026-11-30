@@ -24,9 +24,8 @@ export function Scene3D({ kind, label, className = '', track, action, children }
     const vis = new IntersectionObserver(([e]) => { on = e.isIntersecting; go(); }); vis.observe(el);
     const ro = new ResizeObserver(size); ro.observe(el);
     const mv = (e: PointerEvent) => { tx = (e.clientX / innerWidth) * 2 - 1; ty = (e.clientY / innerHeight) * 2 - 1; };
-    const bless = () => ctl.current?.add();
-    addEventListener('pointermove', mv, { passive: true }); document.addEventListener('visibilitychange', go); if (kind === 'night') addEventListener('kt-blessing', bless);
-    return () => { dead = true; cancelAnimationFrame(raf); near.disconnect(); vis.disconnect(); ro.disconnect(); removeEventListener('pointermove', mv); document.removeEventListener('visibilitychange', go); removeEventListener('kt-blessing', bless); ctl.current?.dispose(); ctl.current = null; };
+    addEventListener('pointermove', mv, { passive: true }); document.addEventListener('visibilitychange', go);
+    return () => { dead = true; cancelAnimationFrame(raf); near.disconnect(); vis.disconnect(); ro.disconnect(); removeEventListener('pointermove', mv); document.removeEventListener('visibilitychange', go); ctl.current?.dispose(); ctl.current = null; };
   }, [kind, track]);
   const act = () => { ctl.current?.tap(); kick.current(); };
   return (
