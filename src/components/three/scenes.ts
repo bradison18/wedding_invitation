@@ -118,7 +118,7 @@ export function build(kind: Kind, canvas: HTMLCanvasElement): Ctl {
     };
     const a = ring(1.05), b = ring(0.92);
     tick = (t, dt, p, px, py) => {
-      const e = THREE.MathUtils.smoothstep(p, 0.05, 0.72), far = wide ? 3.4 : 2.2;
+      const e = THREE.MathUtils.smoothstep((Math.sin(t * 0.35) + 1) / 2, 0.08, 0.92), far = wide ? 3.4 : 2.2;
       a.position.set(THREE.MathUtils.lerp(-far, -0.5, e), 0.25 + Math.sin(t * 0.8) * 0.05, 0); b.position.set(THREE.MathUtils.lerp(far, 0.5, e), 0.25 + Math.sin(t * 0.8 + 1) * 0.05, 0);
       a.rotation.set(Math.PI / 2 - 0.35 + (1 - e) * 5, (1 - e) * 3, 0.3); b.rotation.set(Math.PI / 2 + 0.95 - (1 - e) * 5, (1 - e) * -3, -0.4);
       S.rotation.y = px * 0.25 + Math.sin(t * 0.3) * 0.12; cam.position.set(0, 0.3 + py * 0.2, wide ? 6.4 : 9); cam.lookAt(0, 0, 0);

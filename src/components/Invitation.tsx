@@ -40,7 +40,7 @@ export function Invitation() {
         <p className="inv-lede">With the blessings of our elders, our two families cordially solicit your gracious presence with family on the auspicious occasion of the marriage&nbsp;of</p>
         <div className="inv-couple">
           <Person p={w.groom} role="Only son of" side="groom" />
-          <p className="inv-with">with</p>
+          <p className="inv-with" aria-hidden="true"></p>
           <Person p={w.bride} role="Daughter of" side="bride" />
           <figure className="inv-photo"><div><Image src={garlands} alt={`${w.groom.name.en} and ${w.bride.name.en} in jasmine and lotus garlands`} sizes="(max-width:1000px) 80vw, 420px" placeholder="blur" /></div><Varamala /></figure>
         </div>

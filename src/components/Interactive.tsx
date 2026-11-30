@@ -21,23 +21,16 @@ export function Countdown() {
   const m = Math.max(0, left ?? 0) / 60000;
   const parts = [[Math.floor(m / 1440), 'days'], [Math.floor(m / 60) % 24, 'hours'], [Math.floor(m) % 60, 'minutes'], [Math.floor(m * 60) % 60, 'seconds']] as const;
   return (
-    <div className="countdown">
-      <div>{left !== null && left <= 0 ? <p className="lede">The celebration has begun. Thank you for your blessings.</p>
-        : <p className="ticks" role="timer">{parts.map(([n, l]) => <span key={l}><span className="num">{(left === null ? '––' : String(n).padStart(2, '0')).split('').map((c, k) => <i key={k}>{c}</i>)}</span><span className="block">{l}</span></span>)}</p>}
-        <p className="mt-6 text-lg"><b><T b={wedding.countdown.label} /></b></p>
-        <p className="mt-4"><b>Muhurtham:</b> <T b={wedding.muhurtham.date} />, <T b={wedding.muhurtham.time} />. <T b={wedding.muhurtham.panchangam} /></p>
+    <div className="countdown-wrap">
+      <Scene3D kind="rings" className="countdown-rings" label="Two carved gold rings drifting together" />
+      <div className="countdown">
+        <div>{left !== null && left <= 0 ? <p className="lede">The celebration has begun. Thank you for your blessings.</p>
+          : <p className="ticks" role="timer">{parts.map(([n, l]) => <span key={l}><span className="num">{(left === null ? '––' : String(n).padStart(2, '0')).split('').map((c, k) => <i key={k}>{c}</i>)}</span><span className="block">{l}</span></span>)}</p>}
+          <p className="mt-6 text-lg"><b><T b={wedding.countdown.label} /></b></p>
+          <p className="mt-4"><b>Muhurtham:</b> <T b={wedding.muhurtham.date} />, <T b={wedding.muhurtham.time} />. <T b={wedding.muhurtham.panchangam} /></p>
+        </div>
       </div>
     </div>
-  );
-}
-
-/* ---------- Two rings ---------- */
-export function Rings() {
-  return (
-    <section id="rings" className="rings" aria-label="Two rings become one">
-      <div className="rings-pin"><Scene3D kind="rings" track=".rings" className="fill" label="Two carved gold rings drift together" />
-        <p className="rings-cap">{wedding.groom.name.en} <small>with</small> {wedding.bride.name.en}</p></div>
-    </section>
   );
 }
 

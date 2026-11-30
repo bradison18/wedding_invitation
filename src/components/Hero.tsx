@@ -48,7 +48,6 @@ export function Hero() {
         <div className="m-top"><Greeting /><p className="invoke">Srirasthu · Subhamasthu · Avighnamasthu</p></div>
         <h1 className="sr-only">{groom.name.en} with {bride.name.en}</h1>
         <div className="m-name groom"><p className="big" aria-hidden="true"><span>{first}</span> <span>{rest.join(' ')}</span></p><p className="kin">Only son of {groom.parents.en}</p></div>
-        <p className="m-with" aria-hidden="true"><span>with</span></p>
         <div className="m-name bride"><p className="big" aria-hidden="true"><span>{bride.name.en}</span></p><p className="kin">Daughter of {bride.parents.en}</p></div>
         <figure className="m-arch">
           <Halo />

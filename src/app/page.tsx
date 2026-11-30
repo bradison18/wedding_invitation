@@ -6,8 +6,7 @@ import { Invitation } from '@/components/Invitation';
 import { Hero } from '@/components/Hero';
 import { Nav } from '@/components/Nav';
 import { Stage } from '@/components/Stage';
-import { Album, Countdown, Rings } from '@/components/Interactive';
-import { Scene3D } from '@/components/three/Scene3D';
+import { Album, Countdown } from '@/components/Interactive';
 import { Vine } from '@/components/art';
 import { H, Section } from '@/components/ui';
 export default function Page() {
@@ -19,12 +18,9 @@ export default function Page() {
         <main>
           <Hero />
           <Section id="shubhalekha" label="Invitation" form="saree" from="r" to="l" ground="#F6E3C0"><Invitation /></Section>
-          <Rings />
-          <Section id="muggu" label="Countdown" form="garland" from="l" to="r" ground="#F8EBCB"><H title="Counting down" kicker="Until the celebration begins." /><Countdown /></Section>
+          <Section id="muggu" label="Countdown" form="garland" from="l" to="r" ground="#F7E4BE"><H title="Counting down" kicker="Until the celebration begins." /><Countdown /></Section>
           <Section id="events" label="Events" form="saree" from="r" to="l" ground="#F7E4BE"><H title="The celebrations" kicker="Three doorways, opened for you." /><Celebrations /></Section>
           <Section id="album" label="Album" form="saree" from="l" to="r" ground="#EBC4A2"><div className="relative"><Vine className="vine" /><H title="The album" /></div><Album /></Section>
-          <div className="dusk" aria-hidden="true" />
-          <section className="night3d" aria-label="Lamps on the Krishna"><Scene3D kind="night" className="fill" label="Oil lamps on the night river below the lights of Prakasam Barrage" /></section>
         </main>
         <footer className="foot"><div className="wrap"><p className="h-te">Thank you</p>
           <div className="families">{w.contacts.map(c => <p key={c.who.en}><b>{c.who.en}</b><br />{c.name.en}{c.phone && <><br /><a href={`tel:${c.phone}`}>{c.phone}</a></>}</p>)}</div>

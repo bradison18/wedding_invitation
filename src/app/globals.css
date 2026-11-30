@@ -216,3 +216,10 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; } .bless i,.inv-inv
   .night3d { height:100svh; }
 }
 @media (max-width:767px){ .countdown p,.gate-text p,.sheet-in p,.foot p { text-wrap:balance; } .foot .families p { max-width:20rem; } }
+
+.countdown-wrap { position:relative; min-height:560px; overflow:hidden; border-radius:0; background:#F7E4BE; }
+.countdown-rings { position:absolute; inset:0; }
+.countdown-wrap .countdown { position:relative; z-index:2; min-height:560px; display:grid; place-items:center; padding:clamp(28px,6vw,72px); color:#221A16; text-shadow:none; }
+.countdown-wrap .countdown .lede,
+.countdown-wrap .countdown .mt-6,
+.countdown-wrap .countdown .mt-4 { color:#221A16; }
