@@ -126,6 +126,7 @@ dialog { color:#221A16; } .menu { margin:0; height:100dvh; max-height:none; widt
   .m-with { grid-area:arch; align-self:end; z-index:3; margin-bottom:-8px; width:84px; height:84px; border-radius:50%; display:grid; place-items:center; background:#9E2B25; color:#FBF5E6; border:3px solid #E0A11B; outline:2px solid #221A16; padding-bottom:4px; }
 }
 /* countdown: fixed tracks and digit cells, so a ticking number can never resize the kalasham */
+#muggu { padding-bottom:30px; }
 #muggu { text-align:center; } #muggu header { margin-inline:auto; } #muggu .lede { margin-inline:auto; } .countdown { display:grid; gap:2rem; align-items:center; text-align:center; } .countdown .flex { justify-content:center; } .countdown > * { min-width:0; }
 .ticks { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(6px,1.4vw,18px); } .ticks .num { display:flex; font-size:clamp(2.3rem,5.4vw,5rem); } .ticks .num i { flex:none; width:.74em; text-align:center; font-style:normal; } .kal canvas { position:absolute; inset:0; }
 @media (min-width:1024px){ .countdown { grid-template-columns:minmax(0,1fr); max-width:760px; margin-inline:auto; } .ticks .num { font-size:clamp(3.2rem,4.8vw,5rem); } }
@@ -217,9 +218,6 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; } .bless i,.inv-inv
 }
 @media (max-width:767px){ .countdown p,.gate-text p,.sheet-in p,.foot p { text-wrap:balance; } .foot .families p { max-width:20rem; } }
 
-.countdown-wrap { position:relative; min-height:560px; overflow:hidden; border-radius:0; background:#F7E4BE; }
+.countdown-wrap { position:relative; min-height:430px; overflow:hidden; border-radius:0; background:#F7E4BE; }
 .countdown-rings { position:absolute; inset:0; }
-.countdown-wrap .countdown { position:relative; z-index:2; min-height:560px; display:grid; place-items:center; padding:clamp(28px,6vw,72px); color:#221A16; text-shadow:none; }
-.countdown-wrap .countdown .lede,
-.countdown-wrap .countdown .mt-6,
-.countdown-wrap .countdown .mt-4 { color:#221A16; }
+.countdown-wrap .countdown { position:relative; z-index:2; min-height:430px; display:grid; place-items:center; padding:clamp(20px,4vw,44px); color:#221A16; text-shadow:none; }

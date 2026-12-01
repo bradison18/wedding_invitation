@@ -33,7 +33,7 @@ export const wedding = {
   },
   contacts: [
     { who: b("Groom's family"), name: b('Sri Shambuni Venkata Satyanarayana & Smt. Satya Sri Visalakshmi'), phone: '' },
-    { who: b("Bride's family"), name: b('Gattupalle Rajasekhar & Smt. Radha'), phone: '' },
+    { who: b("Bride's family"), name: b('Sri Gattupalle Rajasekhar & Smt. Radha'), phone: '' },
   ],
   /** Digits only with country code, e.g. 919876543210. Empty = guest picks the recipient. */
   whatsapp: '',
